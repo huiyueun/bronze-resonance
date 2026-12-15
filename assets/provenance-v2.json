@@ -1,0 +1,54 @@
+{
+  "bell": {
+    "source": "사용자 제공 팔주령 (2).mp3",
+    "sourceSha256": "384af2ca1f2e8247d1f5bb56b9b7a30e3b48cc45ad9766a0638c052ff26cb071",
+    "fullDecodedDuration": 14.315102040816326,
+    "loopSourceSeconds": [
+      2.3,
+      12.0
+    ],
+    "crossfadeSeconds": 0.12,
+    "pitchEQ": "변경 없음",
+    "note": "연속 흔들기 녹음. 개별 구슬 충돌 또는 보법별 타격 녹음이 아님. 녹음 대상 원유물/복제품 여부 미확인"
+  },
+  "hoof": {
+    "source": "https://bigsoundbank.com/horse-walking-on-a-path-s1854.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0",
+    "sourceSha256": "ada8f40d1ef7068fd0cbbb99959ae0a44b91b3f1ad69e8f3a73204ed83f3a094",
+    "excerptStarts": [
+      0.8993877551020408,
+      1.7947392290249433,
+      2.874331065759637,
+      6.349501133786848
+    ],
+    "duration": 0.2,
+    "commonGain": 8.739420341394025,
+    "note": "길 위 실제 말 보행의 발췌. 모든 보법에 재배열한 설명용 리듬이며 지면/보법별 실측 녹음이 아님",
+    "processing": {
+      "method": "2026-12-14 · high pass and head/low-mid EQ, high-frequency rolloff and tapered 10-22ms attack, 51-136ms release. Original inputs in 08-realism/before.",
+      "measurements": [
+        {
+          "name": "hoof-0.wav",
+          "attack": 0.02709750566893424,
+          "tailChangeDb": -17.7
+        },
+        {
+          "name": "hoof-1.wav",
+          "attack": 0.02473922902494331,
+          "tailChangeDb": -13.5
+        },
+        {
+          "name": "hoof-2.wav",
+          "attack": 0.027006802721088435,
+          "tailChangeDb": -15.7
+        },
+        {
+          "name": "hoof-3.wav",
+          "attack": 0.02639455782312925,
+          "tailChangeDb": -19.6
+        }
+      ]
+    }
+  }
+}

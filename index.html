@@ -1,0 +1,208 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>청동의 울림 · 들녘 · 기마 복원 연구</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff5dc;background:#25261d;font:15px system-ui}canvas,body:before{position:fixed;inset:0;touch-action:none}body:before{content:'';background:linear-gradient(90deg,#121811da,transparent 55%),linear-gradient(transparent 60%,#11160dee);pointer-events:none;z-index:1}header,main,footer{position:fixed;z-index:2;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between}header{top:5%;font:22px serif;letter-spacing:4px}main{top:31%;display:block;right:auto;width:26%}footer{bottom:5%;gap:14px}small{letter-spacing:3px;color:#f5cc86}h1{font:clamp(38px,5vw,82px) serif;margin:16px 0}p{line-height:1.8;max-width:290px}button,select{font:inherit;border:1px solid #fff5dc66;background:#161c18a6;border-radius:30px;color:inherit;padding:11px 18px;cursor:pointer}button:hover,[aria-pressed=true],#ring{background:#f6dbab;color:#262419}#ring{padding:14px 30px;margin-top:10px}nav{display:flex;gap:5px}dialog{max-width:min(440px,90%);background:#20251f;color:inherit;border:1px solid tan;padding:30px}dialog::backdrop{background:#0007}#state{font-size:13px;display:block;margin-top:12px}canvas{cursor:grab}
+@media(max-width:850px){main{top:56%;width:90%}h1{font-size:32px;margin:5px 0}p{margin:4px 0;font-size:13px;max-width:none}footer{flex-direction:column-reverse;bottom:2%;gap:6px}button,select{font-size:12px;padding:9px}header{font-size:16px;top:3%}#ring{position:absolute;right:0;top:0;padding:10px 16px}body:before{background:linear-gradient(#1118,transparent 22%,transparent 40%,#121713ef 65%)}}
+
+#ride{display:none}.riding main,.riding footer{display:none}.riding #ride{display:flex;position:fixed;bottom:3%;left:5%;right:5%;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;z-index:3}
+.riding:before{background:linear-gradient(#141b1caf,transparent 18%,transparent 68%,#11160df5)}
+#ride strong,#ride span{display:block;margin:5px 0}#ride aside{font-size:13px;color:#f5dbb6;width:100%}progress{accent-color:#ffc876}#both{background:#f6dbab;color:#221c17}header div{letter-spacing:0;font:15px system-ui}
+
+#options{display:none}.riding #options{position:fixed;display:flex;flex-wrap:wrap;gap:6px;top:12%;left:5%;right:5%;z-index:3;font-size:13px}#options select,#options button{padding:7px 12px;background:#161b18dd}#options option{color:white;background:#171e18}#options button[aria-pressed=true]{color:#ffc972}#ride aside{background:#14191299;padding:4px 8px;border-radius:5px}
+@media(max-width:850px){#options select,#options button,#ride button{font-size:11px;padding:6px}#ride aside{font-size:11px}#ride strong,#ride span{display:inline;margin-right:10px}}
+#ride button{padding:9px 13px}#ride button:disabled{opacity:.55;cursor:default}
+#ride #both[aria-pressed=false]{background:#161c18cc;color:inherit}
+#timeline{width:100%;height:6px}#progress{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #ffd787;outline-offset:3px}
+@media(max-width:850px){#ride button{padding:6px}#ride>div{display:flex;gap:4px;flex-wrap:wrap}}
+
+#ritualPanel,.riding #ritual,.ceremony #mode,.ceremony main,.ceremony footer{display:none}
+.ceremony:before{background:linear-gradient(#111a19bb,transparent 24%,transparent 54%,#101710f5)}
+.ceremony #ritualPanel{display:block;position:fixed;bottom:4%;left:4%;right:4%;text-align:center;z-index:3}
+#ritualPanel p{max-width:none;margin:6px auto}#ritualPanel button{margin:3px;padding:9px 16px;background:#141c18de}
+#ritualPanel button:hover,#ritualPanel button[aria-pressed=true]{color:#ffe1a5;border-color:#ffd284}
+#ritualPanel aside{font-size:13px;color:#f5dbb6;margin-top:8px}
+#ritualState{font-size:18px;text-shadow:0 1px 5px #000}
+header div{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:850px){header{font-size:15px;letter-spacing:1px;flex-wrap:wrap;gap:5px}header div{gap:3px}header button,#ritualPanel button{padding:6px;font-size:12px}#ritualState{font-size:14px}#ritualPanel aside{font-size:11px}.riding #options{top:15%}}
+#trail,.ceremony #walk,.riding #walk,.walking #ritual,.walking #mode,.walking main,.walking footer{display:none}
+.walking #trail{position:fixed;display:block;z-index:3;bottom:3%;left:5%}#trail p{max-width:none;font-size:14px}
+.walking:before{background:linear-gradient(#18211d80,transparent 24%,transparent 70%,#121915ee)}
+header div{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}header button{font-size:14px;padding:9px 13px}
+@media(max-width:850px){header button{padding:6px;font-size:11px}header div{max-width:65%}}
+.audioOnly canvas{visibility:hidden}.audioOnly{background:#121711}.audioOnly:before{background:none}#blind[aria-pressed=true]{color:#281d10;background:#ffd491}#trail{max-width:90vw;padding:14px 18px;background:#151a17df;border:1px solid #e8c18a54;border-radius:14px}
+#trail p{margin:.5em 0 0;color:#eadcc2}#trail button{padding:8px 12px;font-size:14px;margin:3px}
+#trail button[aria-pressed=true]{background:#f6ce94;color:#291d13}
+#shade{display:block;font-size:14px;margin:6px;color:#ffd798}
+#trail #hear{min-width:172px}#trail div{display:flex;flex-wrap:wrap}
+body.riding:before{background:linear-gradient(#111b21ac,transparent 26%,transparent 68%,#100e09ed),radial-gradient(ellipse at center,transparent 52%,#170e082f)}
+.riding #options{top:clamp(76px,11vh,120px)}
+.riding #ride{bottom:2.5%}
+.riding #options select,.riding #options button{border:1px solid #eee1bb47;background:#191e1ed9;border-radius:7px}
+#timeline{width:min(300px,65vw);height:5px}
+@media(max-width:850px){.riding header{top:10px;left:3%;right:3%;font-size:0}.riding header div{display:flex;flex-wrap:wrap;gap:3px}
+.riding #options{left:3%;right:3%;top:78px;gap:3px}.riding #ride{left:3%;right:3%;gap:4px}.riding #ride aside{line-height:1.3}.riding #ride button,.riding header button,.riding #options select,.riding #options button{padding:6px;font-size:11px}}
+@media(max-height:540px){.riding header{top:3px}.riding #options{top:40px}.riding #ride aside{display:none}.riding #ride{bottom:4px}}
+[hidden]{display:none!important}
+body header,body.riding header{top:max(14px,env(safe-area-inset-top));left:3%;right:3%;display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;font-size:19px;letter-spacing:2px}
+#tabs{max-width:none;flex-wrap:nowrap;border-radius:30px;background:#13201ed9;padding:4px;gap:0}
+#tabs button,#openSettings{font:600 14px system-ui;padding:11px 18px;white-space:nowrap;border:0;background:transparent}
+#tabs [aria-pressed=true]{background:#f6ddaf;color:#201908}
+#openSettings{justify-self:end;background:#13201ed9}
+#settings,#help{width:min(430px,94vw);max-height:88dvh;overflow:auto;padding:22px;border:1px solid #f1dca947;border-radius:20px;background:#152320;color:#fff6e4}
+#settings::backdrop,#help::backdrop{background:#040d0baa}
+.sheetTitle,#prefs{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.sheetTitle h2{margin:0;font:600 21px system-ui}
+#prefs{margin:18px 0;justify-content:flex-start}
+body.riding #settings #options{position:static;display:grid;grid-template-columns:1fr 1fr;margin-top:20px;gap:14px}
+#options label{display:grid;gap:6px;font:13px system-ui;color:#e2cfae}
+#settings #options select,#settings #options button{font-size:14px;width:100%;min-height:44px;padding:7px}
+#settings button,#prefs button{font-size:14px;min-height:42px;padding:8px 12px}
+#backHome{color:#f1d29a;line-height:2}
+body.riding #ride{width:min(940px,94vw);left:50%;right:auto;transform:translateX(-50%);background:#12201dec;box-shadow:0 10px 34px #10110d44;border:1px solid #ebd5ad42;padding:14px 18px;border-radius:19px;bottom:max(14px,env(safe-area-inset-bottom))}
+#ride>div:first-child{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 12px}
+#ride #timeline{grid-column:1/-1;width:100%;min-width:210px}
+#ride #progress{font-size:13px;color:#eddbb7}
+#ride>div+div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#ride button{min-height:42px;font-size:14px}
+#ride #only[aria-pressed=true],#ride #both[aria-pressed=true]{outline:2px solid #ffd987;outline-offset:2px}
+#ride #both[aria-pressed=false]:has(~ #pause:not(:disabled)){background:transparent;color:inherit}
+@media(max-width:930px){#wordmark{display:none}body header,body.riding header{grid-template-columns:auto auto;justify-content:space-between}#tabs button,#openSettings{font-size:13px;padding:11px clamp(8px,2.3vw,15px)}
+body.riding #ride{padding:10px;gap:6px;justify-content:center}#ride>div:first-child{width:100%}#ride #progress{text-align:right}#ride button{font-size:12px;padding:7px 10px}#ride>div+div{justify-content:center}#ride strong{font-size:13px}
+#trail p{display:none}#trail{padding:8px}#trail button{font-size:12px;padding:7px;margin:2px}}
+@media(max-width:540px){body.riding #ride button{padding:6px 8px;min-height:38px;font-size:12px}#ride #mix{margin:0}#ride #progress{font-size:11px;margin:0}}
+@media(max-height:520px){#ride>div:first-child{display:none}body.riding #ride{width:auto;min-width:min(510px,96vw);bottom:5px;padding:4px}body header,body.riding header{top:4px}}
+#settings #options small{color:#e4c18b;font-size:13px}
+#settings #prefs [hidden]{display:none!important}
+#settings #prefs button{color:#fff6e4}
+#settings #prefs button[aria-pressed=true]{color:#202719}
+#ride strong,#ride span{margin:0}
+#trail{max-height:44dvh;overflow:auto}
+@media(max-width:540px){#ring{position:static;margin:4px}main{top:55%}main p{display:none}main #state{font-size:11px;margin:4px}footer nav{display:flex;gap:2px}footer nav button{padding:8px;font-size:12px}footer{bottom:1%}}
+@media(max-width:360px){#tabs button,#openSettings{padding:10px 7px;font-size:12px}#settings #options{grid-template-columns:1fr!important}}
+#trail #steps{display:none} @media(pointer:coarse){#trail #steps{display:flex}#steps button{touch-action:none;user-select:none}}
+#tabs button:disabled,#openSettings:disabled{opacity:.55}
+/* One dock for the mounted scene. */
+body.riding #ride{display:grid;grid-template-columns:max-content max-content;width:fit-content;max-width:96vw;min-width:0;gap:9px 18px;padding:13px 19px 15px;border-radius:20px;background:linear-gradient(115deg,#0d1a19f7,#172321f5);backdrop-filter:blur(14px);border-color:#e1d5aa47;box-shadow:0 8px 38px #05090866}
+body.riding #ride .transport{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;gap:14px;font-size:12px;letter-spacing:.02em;width:100%}
+#ride .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#ride #timeline{flex:1;min-width:38px;width:auto;height:4px;border:0;border-radius:10px;overflow:hidden;background:#41504a;appearance:none}
+#timeline::-webkit-progress-bar{background:#41504a}#timeline::-webkit-progress-value{background:#efc27b}
+#ride #mix{color:#fff4da;font-size:12px;white-space:nowrap}#ride #progress{font-size:12px;color:#e2d6bc}
+body.riding #ride .choices,body.riding #ride .listen,#sizebar{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+body.riding #ride button,body.riding #ride select{padding:0 13px;min-height:41px;color:#f8f2e6;white-space:nowrap;font-size:14px;font-weight:550;background:#ffffff09;border:1px solid #fff7d42c;border-radius:11px;position:static;transition:background .15s}
+#ride button:disabled{opacity:.43}
+body.riding #ride button:enabled:hover,body.riding #ride select:hover{background:#ffffff20}
+body.riding #ride #sizebar{padding:3px;gap:1px;background:#070f0e90;border-radius:12px}
+#ride #sizebar span{white-space:nowrap;color:#d6c7ac;font-size:12px;padding:0 6px}
+body.riding #ride #sizebar button{border:0;padding:0 9px;min-height:35px;background:transparent;border-radius:9px;font-variant-numeric:tabular-nums}
+body.riding #ride #sizebar button:hover{background:#ffffff1c}
+body.riding #ride #sizebar button[aria-pressed=true]{background:#415b50;color:#fff6e0}
+#ride .pace select{background:#1c2c28}#ride .pace option{color:#fff;background:#1a2724}
+body.riding #ride .listen #only,body.riding #ride .listen #both{background:#443b2b;color:#ffe2a8;border:1px solid #dcb56e91;outline:none}
+body.riding #ride .listen #only:is(:hover,[aria-pressed=true]),body.riding #ride .listen #both:is(:hover,[aria-pressed=true]){background:#f5d298;color:#251b0b}
+#ride .listen b{font:700 12px system-ui;opacity:.8;margin-right:3px}
+body.riding #ride .listen button:focus-visible{outline:2px solid white!important;outline-offset:2px}
+#ride #pause{min-width:82px}
+@media(max-width:1010px){
+body.riding #ride{grid-template-columns:1fr;width:min(500px,94vw);padding:12px;gap:9px;bottom:max(10px,env(safe-area-inset-bottom))}
+body.riding #ride .choices,body.riding #ride .listen{justify-content:space-between;gap:5px}
+#ride .listen button,#ride #sizebar,#ride #sizebar button{flex:1}
+body.riding #ride #sizebar button{padding:0 6px}
+}
+@media(max-width:520px){
+body.riding #ride{width:96vw;padding:9px;gap:7px;border-radius:16px}
+body.riding #ride button,body.riding #ride select{padding:0 6px;min-height:40px;font-size:12px}
+body.riding #ride #sizebar button{padding:0 3px;min-height:34px}
+#ride #sizebar span{font-size:11px;padding:0 2px}#ride #pause{min-width:0}
+#ride .listen b{margin:0;font-size:10px}#ride #progress,#ride #mix{font-size:11px}
+body.riding #ride .transport{gap:7px}
+}
+@media(max-width:375px){#ride #sizebar span,#ride .listen b{display:none}body.riding #ride button,body.riding #ride select{font-size:11px;padding:0 4px}body.riding #ride #sizebar button{padding:0 3px}}
+@media(max-height:540px) and (min-width:640px){
+body.riding #ride{grid-template-columns:auto auto;gap:6px;width:fit-content;padding:7px;bottom:5px}
+body.riding #ride .transport,#ride #sizebar span,#ride .listen b{display:none}
+body.riding #ride button,body.riding #ride select{padding:0 6px;font-size:12px;min-height:34px}
+body.riding #ride #sizebar button{padding:0 4px;min-height:29px}
+}
+#loading{position:fixed;z-index:10;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#233630,#101b19 76%);color:#fff1d4}
+#loading strong{font:clamp(25px,4vw,38px) serif;letter-spacing:.12em;margin-bottom:25px}
+#loading progress{width:min(260px,70vw);height:5px;justify-self:center;margin-top:20px;accent-color:#edc37a}
+#loading button{justify-self:center;margin-top:24px}
+.waiting{display:flex;align-items:center;justify-content:center;gap:10px;font:14px system-ui;color:#f1d4a0}
+.waiting:not(:empty)::before{content:'';width:14px;height:14px;border:2px solid #f1d4a04a;border-top-color:#f1d4a0;border-radius:50%;animation:spin .85s linear infinite}
+#loading.failed .waiting::before{display:none}
+#loading.compact{inset:auto auto 50% 50%;transform:translate(-50%,50%);border:1px solid #f1d4a044;border-radius:28px;padding:13px 20px;background:#10201df2;white-space:nowrap;pointer-events:none;box-shadow:0 4px 24px #0004}
+#loading.compact strong{display:none}
+#settingsWait{position:sticky;bottom:0;pointer-events:none;margin:0 auto;max-width:100%;background:#253932;border-radius:12px;box-shadow:0 2px 20px #0006}
+#settingsWait:not(:empty){padding:10px;margin-top:-40px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.waiting:not(:empty)::before{animation:none}}
+body.riding #ride .choices{justify-content:space-between}
+@media(min-width:1011px){body.riding #ride{grid-template-columns:auto auto}}
+</style>
+<div id="loading"><strong>청동의 울림</strong><div id="loadText" class="waiting" role="status" aria-live="polite">전시를 불러오는 중</div><progress id="loadBar" aria-label="3D 모델 준비"></progress><button hidden id="retry" onclick="location.reload()">다시 불러오기</button></div>
+<header><span id="wordmark">청동의 울림</span>
+<div id="tabs" role="group" aria-label="장면 선택"><button data-place="museum">방울</button><button data-place="riding">기마병</button><button data-place="ceremony">의례</button></div>
+<button id="openSettings" aria-haspopup="dialog">설정</button></header>
+<dialog id="settings" aria-label="체험 설정"><div class="sheetTitle"><h2>체험 설정</h2><button id="closeSettings">닫기</button></div>
+<section id="options"><small style="grid-column:1/-1;line-height:1.6">팔주령 부착은 가상 연출입니다. 소리는 고정된 위치에서 듣습니다. 사람 수와 보법은 화면 아래에서 바꿀 수 있습니다. 방울 위치와 청취 조건을 바꾸면 재생이 초기화됩니다.</small><label>카메라<select id="view" aria-label="카메라"><option value="0">고정 관찰</option><option value="1">대열 추적</option><option value="2">기수 시점</option><option value="3">자유 시점</option><option value="5" selected>선두 밀착 추적</option><option value="6">기수 얼굴</option><option value="7">말과 고삐</option><option value="8">새 떼 추적</option><option value="9">기수 상체</option><option value="10">군마 얼굴</option><option value="11">고삐 쥔 손</option><option value="12">기수 뒷모습</option><option value="13">기마 측면 추적</option><option value="14">동행 얼굴</option><option value="15">새와 기마대</option><option value="16">갈기와 꼬리</option><option value="17">발굽과 흙길</option><option value="18">길가의 두 사람</option><option value="19">들길 전경</option><option value="20">주민의 손짓</option></select></label><label>시간대<select id="sun" aria-label="시간대"><option>새벽</option><option>낮</option><option selected>석양</option><option>밤</option></select></label><label>방울 위치<select id="mount" aria-label="방울 위치"><option>앞가슴 중앙</option><option>안장 옆</option></select></label><label>음향 방식<select id="ears" aria-label="음향 방식"><option>스테레오</option><option>헤드폰 HRTF</option></select></label><label>첫 열까지 청취 거리<select id="offset" aria-label="첫 열까지 청취 거리"><option value="2">청취 2 m</option><option selected value="4">청취 4 m</option><option value="8">청취 8 m</option></select></label><button id="snapshot">장면 저장</button><button id="metrics" aria-pressed="false">성능 표시</button></section><div id="prefs"><button id="blind" aria-pressed="false">소리만</button><button id="voice" aria-pressed="false">음성 안내</button><button hidden id="ritual" disabled>의례 체험</button><button hidden id="mode" disabled>기마병 시뮬레이션</button> <button onclick="document.querySelector('#help').showModal()">전시 안내</button></div><p style="font-size:12px;color:#d8cbb9">기수와 복식은 창작 해석입니다. MakeHuman CC0 · Poly Haven CC0 · Bay Horse by <a href="https://vinish.dev/free-3d-models/horses" style="color:inherit">vinish.dev</a> (<a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, 형상과 보행 수정)</p><a id="backHome" href="https://huiyueun.github.io/bronze-haptic/#paljuryeong">소리와 진동 전시로 돌아가기</a><div id="settingsWait" class="waiting" role="status"></div></dialog>
+<main><small id="num"></small><h1 aria-live="polite">들녘을 여는 중</h1><p id="desc"></p><button id="ring" disabled>◖  흔들어 듣기  ◗</button><span id="state" role="status">드래그로 회전 · 방향키로 회전</span></main>
+<footer><nav aria-label="청동방울"></nav><label>듣는 거리　<select id="dist"><option value="1">1 m</option><option value="4">4 m</option><option value="12">12 m</option></select></label></footer>
+<section id="ride" aria-label="기마병 재생">
+<div class="transport"><strong id="mix" aria-live="polite"></strong><span id="phaseNotice" role="status" class="sr"></span><progress id="timeline" aria-label="통과 시간" max="12.5" value="0"></progress><span id="progress"></span></div>
+<div class="choices">
+<div id="sizebar" class="segments" role="group" aria-label="기마병 사람 수"><span>사람 수</span><button data-size="1" aria-pressed="true">1명</button><button data-size="3" aria-pressed="false">3명</button><button data-size="5" aria-pressed="false">5명</button><button data-size="10" aria-pressed="false">10명</button><button data-size="20" aria-pressed="false">20명</button></div>
+<label class="pace"><select id="gait" aria-label="보법"><option>평보</option><option>속보</option><option>구보</option></select></label>
+</div>
+<div class="listen"><button id="only"><b>A</b> 발굽만</button><button id="both"><b>B</b> 발굽과 방울</button><button id="pause" disabled>일시정지</button><button id="stop">처음으로</button></div>
+</section><section id="ritualPanel" aria-label="네 방울의 의례">
+<small>들녘의 의례　/　네 개의 울림</small>
+<p id="ritualState" role="status"></p>
+<div id="answers" role="group" aria-label="번호 키 1부터 4로 선택"></div>
+<button id="sequence">순서대로 듣기</button><button id="quiz" aria-pressed="false">소리 맞히기</button><button id="repeat" hidden>다시 듣기</button><button id="silence">정지</button>
+<aside>방울의 크기와 배치, 거치대, 연주 순서는 상상으로 구성했습니다.</aside>
+</section><dialog id="help" aria-label="전시 안내"><h2>기마병 소리 비교</h2><p>하단에서 기마병 수를 정하고 발굽만 또는 발굽과 방울을 누르세요. 재생 중에도 같은 자리에서 두 소리를 바꿔 들을 수 있습니다. 사람 수나 보법을 바꾸면 대열이 처음부터 출발합니다.</p><p>취락과 마구는 가설적 연출입니다. 진자와 내부 알의 움직임을 단순화한 계산으로 연속 녹음의 음량을 바꿉니다. 실제 유물의 물성이나 충돌음을 측정한 결과가 아닙니다.</p><h2>네 방울의 의례</h2><p>네 가지 녹음을 익힌 뒤 소리 맞히기를 누르세요. 다른 녹음이 무작위 순서로 한 번씩 나옵니다. 소리가 끝난 후 1~4번 키나 이름 버튼으로 답하세요. 퀴즈를 다시 누르면 처음부터 시작합니다. 점수는 저장되지 않습니다.</p><p>음성 안내는 기기의 한국어 음성을 사용합니다. 청음에 집중하려면 끄세요. 안내를 꺼도 화면 읽기 프로그램에서 상태를 확인할 수 있습니다.</p><p>평보·속보·구보는 각각 초속 1.6·3.4·5.6 m로 연출했습니다. 보법과 부착 위치에 따른 소리 변화는 추정입니다. 발굽은 Joseph SARDIN · BigSoundBank #1854 (CC0), 방울은 조준동 교수의 연속 흔들기 녹음입니다. 거리와 좌우 이동에 따른 음향은 시연용입니다.</p><h2>들녘에서 듣는 청동방울</h2><p>취락과 자연환경은 청동기시대를 상상해 만든 장면입니다. 유물은 확대 전시하며 듣는 거리만 바뀝니다. 음량은 거리에 반비례하도록 연출했습니다.</p><p>팔주령은 조준동 교수의 사진을 바탕으로 복원했으며 내부와 두께는 추정입니다. 다른 세 방울은 국가유산청 〈전 덕산 청동방울 일괄〉 3D 자료(공공누리 제1유형)에 사진에서 얻은 금속 색을 입혔습니다. 부식 위치는 실제와 다릅니다.</p><p>조준동 교수 제공 녹음 발췌. 녹음 대상이 원유물인지 복제품인지는 확인되지 않았습니다.</p><form method="dialog"><button>닫기</button></form></dialog>
+<script>
+window.exhibitStatus=(()=>{
+ const byId=id=>document.getElementById(id)
+ const panel=byId('loading'),label=byId('loadText'),bar=byId('loadBar'),sheet=byId('settingsWait')
+ const busy=value=>byId('tabs').setAttribute('aria-busy',value)
+ let ready=false,failed=false,sequence=0,watchdog
+ function fail(message){
+  if(failed)return
+  failed=true;clearTimeout(watchdog);busy(false)
+  for(const d of document.querySelectorAll('dialog[open]'))d.close()
+  panel.className='failed';panel.hidden=false;bar.hidden=true
+  label.textContent=message;byId('retry').hidden=false
+ }
+ function track(text){
+  if(failed)return
+  label.textContent=text
+  clearTimeout(watchdog)
+  watchdog=setTimeout(()=>fail('준비가 지연되고 있습니다. 연결을 확인해 주세요.'),90000)
+ }
+ function finish(){
+  if(failed)return
+  clearTimeout(watchdog);ready=true;busy(false)
+  panel.hidden=true;panel.className='compact';bar.hidden=true;label.textContent=''
+ }
+ function change(text){
+  if(failed||!ready)return ()=>{}
+  const ticket=++sequence,started=performance.now()
+  busy(true);label.textContent=text;panel.hidden=false
+  sheet.textContent=byId('settings').open?text:''
+  return ()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   setTimeout(()=>{
+    if(ticket!==sequence||failed)return
+    panel.hidden=true;sheet.textContent=label.textContent='';busy(false)
+   },Math.max(0,420-(performance.now()-started)))
+  }))
+ }
+ window.addEventListener('error',e=>{
+  if(e.target instanceof HTMLScriptElement)fail('전시 파일을 불러오지 못했습니다. 연결을 확인해 주세요.')
+  else if(e instanceof ErrorEvent)fail('3D 화면을 열지 못했습니다. WebGL 2 지원을 확인해 주세요.')
+ },true)
+ busy(true);track('전시를 불러오는 중')
+ return {fail,track,finish,change,bar}
+})()
+</script><script src="audio.js"></script><script src="scene.js"></script></html>

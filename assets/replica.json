@@ -1,0 +1,58 @@
+{
+  "name": "교수님 사진 기반 팔주령",
+  "date": "2026-12-14",
+  "source": "사용자 제공 청동방울사진.zip, 팔주령1.heic / 팔주령2.heic",
+  "method": "Hunyuan3D-2mini generated a candidate from an image_gen prepared front reference. Candidate had unsupported plate fragments and missing rear details, so it was retained for comparison and not used as the final mesh. Final mesh was reconstructed in Blender against the photographs. Rear loop end caps and UV boundary geometry repaired. Patina and casting relief estimated.",
+  "geometry": {
+    "bells": 8,
+    "hollowBellCavities": 8,
+    "rearSlots": 16,
+    "rearLoop": 1,
+    "inferredInternalBeads": 8
+  },
+  "material": "Base color, normal, metallic-roughness. Central motif approximated. Plain end bells.",
+  "limitations": [
+    "사진 기반 시각적 재구성이며 정밀 실측 복원이 아님",
+    "두께, 내부 구조 및 구슬 위치는 사진에서 확인할 수 없어 추정",
+    "중앙 문양은 사진을 참고해 AI 보조로 구성한 재질이며 원문양의 정밀 전사본은 아님"
+  ],
+  "toolchain": [
+    "built-in image_gen",
+    "Hunyuan3D-2mini (MPS)",
+    "Blender 5.2.1",
+    "glTF-Transform / Meshopt / WebP"
+  ],
+  "checks": {
+    "triangles": 60000,
+    "textureCount": 3,
+    "dimensions": [
+      2.792200207710266,
+      2.792345643043518,
+      0.5375457406044006
+    ],
+    "rearOpeningsVerified": 16,
+    "rearOpeningRayHits": [
+      0.20128231030310562,
+      0.2013002267969839,
+      0.20073537686376408,
+      -0.05589233652072645,
+      0.2012995293893436,
+      -0.09062650140160167,
+      0.20104460228893006,
+      -0.055892464759004445,
+      0.20129593729828255,
+      0.20101220459418,
+      -0.05589245888537553,
+      0.20094464839361237,
+      -0.09062649333062023,
+      0.20129554637692415,
+      -0.055892342394359806,
+      0.2010447506750761
+    ],
+    "rearLoopOpen": true,
+    "finitePositions": true,
+    "uvAndPBRTextures": true,
+    "bytes": 2915196
+  },
+  "sha256": "ae24c4922bb88bbb1cfc48126b5096a5d7654113ac151384052646fcbbf69bfe"
+}
