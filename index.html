@@ -139,6 +139,37 @@ body.riding #ride #sizebar button{padding:0 4px;min-height:29px}
 @media(prefers-reduced-motion:reduce){.waiting:not(:empty)::before{animation:none}}
 body.riding #ride .choices{justify-content:space-between}
 @media(min-width:1011px){body.riding #ride{grid-template-columns:auto auto}}
+/* Same six shortcuts at every width. The last item opens the native list. */
+body.riding #ride #cameras{
+ grid-column:1/-1;display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr)) minmax(100px,1.45fr);
+ align-items:center;gap:4px;background:#09141185;border-radius:12px;padding:3px
+}
+#ride #cameras .cameraLabel{display:flex;align-items:center;gap:7px;color:#d1c3a6;padding:0 14px 0 10px;font-size:13px}
+body.riding #ride #cameras button,#ride #cameras .moreViews{
+ position:relative;display:flex;align-items:center;justify-content:center;min-height:35px;padding:0 5px;
+ border:0;border-radius:9px;background:none;color:#f2eddd;font:550 14px system-ui;letter-spacing:0;line-height:1
+}
+#ride #cameras .moreViews{gap:5px;min-width:0;color:#edd19f}
+#ride #cameras .moreViews svg{flex:none}
+#ride #viewName{font:inherit;color:inherit;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:0}
+body.riding #ride #cameras button:hover,#ride #cameras .moreViews:hover{background:#ffffff17}
+body.riding #ride #cameras button[aria-pressed=true],#ride #cameras .current{color:#fdf5df;background:#3c5a50;box-shadow:inset 0 0 0 1px #c5dbc72b}
+body.riding #ride #allViews{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;font-size:16px}
+body.riding #ride #cameras button:focus-visible,#ride .moreViews:focus-within{outline:2px solid #ffd787;outline-offset:1px}
+@media(max-width:1010px),(max-height:540px){
+ body.riding #ride #cameras{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.14fr) minmax(63px,1.54fr);gap:2px}
+ #ride #cameras .cameraLabel{display:none}
+ body.riding #ride #cameras button,#ride #cameras .moreViews{padding:0 1px;font-size:13px;min-height:36px}
+ #ride #cameras .moreViews{gap:2px}
+}
+@media(max-width:420px){
+ body.riding #ride #cameras button,#ride #cameras .moreViews{font-size:12px}
+ body.riding #ride #cameras{gap:0}
+}
+@media(max-height:540px) and (min-width:640px){
+ body.riding #ride #cameras button,#ride #cameras .moreViews{min-height:30px}
+}
+
 </style>
 <div id="loading"><strong>청동의 울림</strong><div id="loadText" class="waiting" role="status" aria-live="polite">전시를 불러오는 중</div><progress id="loadBar" aria-label="3D 모델 준비"></progress><button hidden id="retry" onclick="location.reload()">다시 불러오기</button></div>
 <header><span id="wordmark">청동의 울림</span>
@@ -150,6 +181,17 @@ body.riding #ride .choices{justify-content:space-between}
 <footer><nav aria-label="청동방울"></nav><label>듣는 거리　<select id="dist"><option value="1">1 m</option><option value="4">4 m</option><option value="12">12 m</option></select></label></footer>
 <section id="ride" aria-label="기마병 재생">
 <div class="transport"><strong id="mix" aria-live="polite"></strong><span id="phaseNotice" role="status" class="sr"></span><progress id="timeline" aria-label="통과 시간" max="12.5" value="0"></progress><span id="progress"></span></div>
+<div id="cameras" role="group" aria-label="카메라 시점">
+ <span class="cameraLabel" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>시점</span>
+ <button type="button" data-view="5" aria-pressed="true">선두</button>
+ <button type="button" data-view="1" aria-pressed="false">대열</button>
+ <button type="button" data-view="13" aria-pressed="false">측면</button>
+ <button type="button" data-view="6" aria-pressed="false">얼굴</button>
+ <button type="button" data-view="17" aria-pressed="false">발굽</button>
+ <button type="button" data-view="2" aria-pressed="false">1인칭</button>
+ <label class="moreViews"><span id="viewName">더보기</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><select id="allViews" aria-label="더보기 · 모든 시점"></select></label>
+</div>
+
 <div class="choices">
 <div id="sizebar" class="segments" role="group" aria-label="기마병 사람 수"><span>사람 수</span><button data-size="1" aria-pressed="true">1명</button><button data-size="3" aria-pressed="false">3명</button><button data-size="5" aria-pressed="false">5명</button><button data-size="10" aria-pressed="false">10명</button><button data-size="20" aria-pressed="false">20명</button></div>
 <label class="pace"><select id="gait" aria-label="보법"><option>평보</option><option>속보</option><option>구보</option></select></label>
@@ -161,7 +203,7 @@ body.riding #ride .choices{justify-content:space-between}
 <div id="answers" role="group" aria-label="번호 키 1부터 4로 선택"></div>
 <button id="sequence">순서대로 듣기</button><button id="quiz" aria-pressed="false">소리 맞히기</button><button id="repeat" hidden>다시 듣기</button><button id="silence">정지</button>
 <aside>방울의 크기와 배치, 거치대, 연주 순서는 상상으로 구성했습니다.</aside>
-</section><dialog id="help" aria-label="전시 안내"><h2>기마병 소리 비교</h2><p>하단에서 기마병 수를 정하고 발굽만 또는 발굽과 방울을 누르세요. 재생 중에도 같은 자리에서 두 소리를 바꿔 들을 수 있습니다. 사람 수나 보법을 바꾸면 대열이 처음부터 출발합니다.</p><p>취락과 마구는 가설적 연출입니다. 진자와 내부 알의 움직임을 단순화한 계산으로 연속 녹음의 음량을 바꿉니다. 실제 유물의 물성이나 충돌음을 측정한 결과가 아닙니다.</p><h2>네 방울의 의례</h2><p>네 가지 녹음을 익힌 뒤 소리 맞히기를 누르세요. 다른 녹음이 무작위 순서로 한 번씩 나옵니다. 소리가 끝난 후 1~4번 키나 이름 버튼으로 답하세요. 퀴즈를 다시 누르면 처음부터 시작합니다. 점수는 저장되지 않습니다.</p><p>음성 안내는 기기의 한국어 음성을 사용합니다. 청음에 집중하려면 끄세요. 안내를 꺼도 화면 읽기 프로그램에서 상태를 확인할 수 있습니다.</p><p>평보·속보·구보는 각각 초속 1.6·3.4·5.6 m로 연출했습니다. 보법과 부착 위치에 따른 소리 변화는 추정입니다. 발굽은 Joseph SARDIN · BigSoundBank #1854 (CC0), 방울은 조준동 교수의 연속 흔들기 녹음입니다. 거리와 좌우 이동에 따른 음향은 시연용입니다.</p><h2>들녘에서 듣는 청동방울</h2><p>취락과 자연환경은 청동기시대를 상상해 만든 장면입니다. 유물은 확대 전시하며 듣는 거리만 바뀝니다. 음량은 거리에 반비례하도록 연출했습니다.</p><p>팔주령은 조준동 교수의 사진을 바탕으로 복원했으며 내부와 두께는 추정입니다. 다른 세 방울은 국가유산청 〈전 덕산 청동방울 일괄〉 3D 자료(공공누리 제1유형)에 사진에서 얻은 금속 색을 입혔습니다. 부식 위치는 실제와 다릅니다.</p><p>조준동 교수 제공 녹음 발췌. 녹음 대상이 원유물인지 복제품인지는 확인되지 않았습니다.</p><form method="dialog"><button>닫기</button></form></dialog>
+</section><dialog id="help" aria-label="전시 안내"><h2>기마병 소리 비교</h2><p>하단에서 기마병 수를 정하고 발굽만 또는 발굽과 방울을 누르세요. 아래 시점 버튼으로 재생을 이어가며 카메라를 바꿔 보세요. 더보기에서 모든 시점을 고를 수 있습니다. 사람 수나 보법을 바꾸면 대열이 처음부터 출발합니다.</p><p>취락과 마구는 가설적 연출입니다. 진자와 내부 알의 움직임을 단순화한 계산으로 연속 녹음의 음량을 바꿉니다. 실제 유물의 물성이나 충돌음을 측정한 결과가 아닙니다.</p><h2>네 방울의 의례</h2><p>네 가지 녹음을 익힌 뒤 소리 맞히기를 누르세요. 다른 녹음이 무작위 순서로 한 번씩 나옵니다. 소리가 끝난 후 1~4번 키나 이름 버튼으로 답하세요. 퀴즈를 다시 누르면 처음부터 시작합니다. 점수는 저장되지 않습니다.</p><p>음성 안내는 기기의 한국어 음성을 사용합니다. 청음에 집중하려면 끄세요. 안내를 꺼도 화면 읽기 프로그램에서 상태를 확인할 수 있습니다.</p><p>평보·속보·구보는 각각 초속 1.6·3.4·5.6 m로 연출했습니다. 보법과 부착 위치에 따른 소리 변화는 추정입니다. 발굽은 Joseph SARDIN · BigSoundBank #1854 (CC0), 방울은 조준동 교수의 연속 흔들기 녹음입니다. 거리와 좌우 이동에 따른 음향은 시연용입니다.</p><h2>들녘에서 듣는 청동방울</h2><p>취락과 자연환경은 청동기시대를 상상해 만든 장면입니다. 유물은 확대 전시하며 듣는 거리만 바뀝니다. 음량은 거리에 반비례하도록 연출했습니다.</p><p>팔주령은 조준동 교수의 사진을 바탕으로 복원했으며 내부와 두께는 추정입니다. 다른 세 방울은 국가유산청 〈전 덕산 청동방울 일괄〉 3D 자료(공공누리 제1유형)에 사진에서 얻은 금속 색을 입혔습니다. 부식 위치는 실제와 다릅니다.</p><p>조준동 교수 제공 녹음 발췌. 녹음 대상이 원유물인지 복제품인지는 확인되지 않았습니다.</p><form method="dialog"><button>닫기</button></form></dialog>
 <script>
 window.exhibitStatus=(()=>{
  const byId=id=>document.getElementById(id)
@@ -205,4 +247,40 @@ window.exhibitStatus=(()=>{
  busy(true);track('전시를 불러오는 중')
  return {fail,track,finish,change,bar}
 })()
-</script><script src="audio.js"></script><script src="scene.js"></script></html>
+</script><script src="audio.js"></script><script src="scene.js?v=35"></script><script>
+;(()=>{
+ const view=document.getElementById('view')
+ const all=document.getElementById('allViews')
+ const name=document.getElementById('viewName')
+ const buttons=Array.from(document.querySelectorAll('#cameras [data-view]'))
+ for(const option of view.options)all.append(option.cloneNode(true))
+ function sync(){
+  let quick=false
+  for(const button of buttons){
+   const hit=button.dataset.view===view.value
+   button.setAttribute('aria-pressed',String(hit))
+   quick ||= hit
+  }
+  all.value=view.value
+  all.parentElement.classList.toggle('current',!quick)
+  name.textContent=quick?'더보기':view.selectedOptions[0].textContent
+  all.title='모든 시점 · '+view.selectedOptions[0].textContent
+ }
+ function choose(value){
+  if(value===view.value)return
+  view.value=value
+  // The existing transition updates the current camera without resetting
+  // the sound clock, the current frame or the pause state.
+  view.dispatchEvent(new Event('change',{bubbles:true}))
+ }
+ for(const button of buttons){
+  button.title=Array.from(view.options).find(o=>o.value===button.dataset.view).textContent
+  button.addEventListener('click',()=>choose(button.dataset.view))
+ }
+ view.addEventListener('change',sync)
+ all.addEventListener('change',()=>choose(all.value))
+ window.addEventListener('pageshow',sync)
+ sync()
+})()
+
+</script></html>
